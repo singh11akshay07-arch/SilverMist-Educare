@@ -1,1 +1,40 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#55217f"><title>Administrator Setup | SilverMist Edu_Care</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.setup-wrap{max-width:520px;margin:42px auto;padding:0 18px}.setup-card{background:#fff;border:1px solid #eee7f5;border-radius:21px;padding:25px;box-shadow:0 18px 55px #40205c12}
+.setup-card p{color:#746d80;line-height:1.55;font-size:13px}.setup-card form{display:grid;gap:13px}
+.setup-message{min-height:22px;color:#55217f;font-size:13px}.back{display:inline-block;margin-top:16px;color:#55217f}
+.notice{background:#fff4e8;border:1px solid #f2d7b8;border-radius:10px;padding:12px;color:#79501f!important}
+</style>
+</head>
+<body>
+<header><div class="logo">S</div><div><b>SilverMist Edu_Care</b><small>Zero Pressure, Just Progress.</small></div><span class="grade">ADMIN SETUP</span></header>
+<main class="setup-wrap"><section class="setup-card">
+<h2>Administrator Setup</h2>
+<p>Create the first SilverMist administrator account. This setup page is available only while no administrator account exists.</p>
+<p class="notice">Use a unique password of at least 12 characters. Keep your setup key private and never add it to GitHub.</p>
+<div id="closed" class="setup-message" aria-live="polite">Checking administrator setup status…</div>
+<form id="setup-form" class="hide">
+<label>Full name<input name="full_name" autocomplete="name" required></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required></label>
+<label>Administrator setup key<input name="setup_key" type="password" autocomplete="off" required></label>
+<label>Password (at least 12 characters)<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+<label>Confirm password<input name="confirm_password" type="password" minlength="12" autocomplete="new-password" required></label>
+<button class="primary" type="submit">Create administrator account</button>
+</form>
+<p id="result" class="setup-message" aria-live="polite"></p>
+<a class="back" href="/">← Back to homepage</a>
+</section></main>
+<footer>© <span id="year"></span> SilverMist Edu_Care</footer>
+<script>
+const form=document.getElementById('setup-form'),closed=document.getElementById('closed'),result=document.getElementById('result');
+document.getElementById('year').textContent=new Date().getFullYear();
+async function check(){try{const r=await fetch('/api/admin/setup/status',{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not check setup status.');if(d.available){closed.textContent='First administrator setup is available.';form.classList.remove('hide')}else{closed.textContent='Administrator setup is closed because an administrator account already exists. Please use the Administrator Login on the homepage.'}}catch(e){closed.textContent=e.message}}
+form.addEventListener('submit',async e=>{e.preventDefault();result.textContent='';const data=Object.fromEntries(new FormData(form));if(data.password!==data.confirm_password){result.textContent='The passwords do not match.';return}delete data.confirm_password;const button=form.querySelector('button');button.disabled=true;button.textContent='Creating account…';try{const r=await fetch('/api/admin/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not create administrator.');form.reset();form.classList.add('hide');closed.textContent='Administrator account created successfully.';result.textContent='Now remove ADMIN_SETUP_KEY from Cloudflare Worker secrets, then sign in using Administrator Login on the homepage.'}catch(err){result.textContent=err.message}finally{button.disabled=false;button.textContent='Create administrator account'}});
+check();
+</script>
+</body></html>
