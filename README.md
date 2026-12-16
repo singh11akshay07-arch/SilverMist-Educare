@@ -5,7 +5,7 @@ This is the first deployable foundation for SilverMist Edu_Care.
 
 Included:
 - Responsive branded website
-- Parent registration and sign-in
+- Parent registration and sign-in, plus a separate administrator login entry on the homepage
 - Password hashing (PBKDF2)
 - Signed login tokens
 - Parent dashboard and add-child form
@@ -30,3 +30,7 @@ After the admin is created, remove `ADMIN_SETUP_KEY` from Worker secrets. Never 
 
 ## Existing D1 schema
 Expects the 17 tables already created in `silvermist-educare-db`: users, students, subjects, grade_subject_prices, enrolments, student_subjects, payments, payment_allocations, student_month_access, lessons, learning_materials, question_bank, assessments, assessment_questions, assessment_attempts and student_results.
+
+
+## First administrator setup
+After deployment, visit `/admin-setup/` to create the first administrator. The setup page checks whether an administrator already exists and closes after the first admin is created. Keep `ADMIN_SETUP_KEY` as a Worker secret only until the account is created, then remove that secret from Cloudflare. Never put the setup key or passwords in GitHub.
