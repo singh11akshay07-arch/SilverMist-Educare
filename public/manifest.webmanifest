@@ -1,1 +1,15 @@
-{"name":"SilverMist Edu_Care","short_name":"SilverMist","start_url":"/","display":"standalone","background_color":"#f8f5fc","theme_color":"#55217f","description":"Zero Pressure, Just Progress."}
+{
+  "id": "/",
+  "name": "SilverMist Edu_Care",
+  "short_name": "SilverMist",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf8fc",
+  "theme_color": "#51247b",
+  "description": "Zero Pressure, Just Progress. Supportive Grade R to Grade 7 online learning.",
+  "icons": [
+    { "src": "/assets/silvermist-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
