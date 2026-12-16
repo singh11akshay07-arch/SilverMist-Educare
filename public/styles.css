@@ -22,3 +22,52 @@ body{background:radial-gradient(circle at 8% 8%,#f9e9ff 0,transparent 29%),radia
 .grade-pill{position:absolute;right:max(18px,calc((100% - 1160px)/2));top:50%;transform:translateY(-50%);}
 @media(max-width:850px){.topbar{min-height:116px;height:auto;padding:10px 12px;}.brand img{width:min(100%,500px);height:96px;}.grade-pill{right:12px;top:auto;bottom:7px;transform:none;font-size:8px;padding:5px 8px;}}
 @media(max-width:560px){.topbar{min-height:112px;height:auto;padding:8px 10px 20px;}.brand{width:100%;}.brand img{width:min(100%,430px);height:92px;}.grade-pill{right:10px;bottom:4px;font-size:7px;padding:4px 7px;}}
+
+
+/* SilverMist: centred original PNG logo — keep artwork proportional */
+.topbar{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:0;
+  height:auto;
+  padding:12px 18px;
+  background:linear-gradient(100deg,#fff 0%,#fffaf0 100%);
+}
+.topbar .brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,620px);
+  max-width:620px;
+  margin:0 auto;
+}
+.topbar .brand img{
+  display:block;
+  width:100%;
+  max-width:560px;
+  height:auto;
+  max-height:170px;
+  object-fit:contain;
+  object-position:center;
+}
+.topbar .brand>span{display:none}
+.topbar .grade-pill{
+  position:absolute;
+  right:max(18px,calc((100% - 1160px)/2));
+  top:50%;
+  transform:translateY(-50%);
+}
+@media(max-width:850px){
+  .topbar{padding:10px 12px;min-height:0}
+  .topbar .brand{width:min(100%,540px)}
+  .topbar .brand img{max-width:500px;max-height:145px}
+  .topbar .grade-pill{right:12px;top:auto;bottom:6px;transform:none}
+}
+@media(max-width:560px){
+  .topbar{padding:8px 10px 20px;min-height:0}
+  .topbar .brand{width:100%;max-width:100%}
+  .topbar .brand img{width:100%;max-width:430px;max-height:125px;height:auto}
+  .topbar .grade-pill{right:10px;bottom:4px;font-size:7px;padding:4px 7px}
+}

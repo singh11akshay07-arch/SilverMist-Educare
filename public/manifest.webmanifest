@@ -10,6 +10,11 @@
   "theme_color": "#51247b",
   "description": "Zero Pressure, Just Progress. Supportive Grade R to Grade 7 online learning.",
   "icons": [
-    { "src": "/assets/silvermist-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/assets/silvermist-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
