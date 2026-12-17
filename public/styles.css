@@ -71,3 +71,5 @@ body{background:radial-gradient(circle at 8% 8%,#f9e9ff 0,transparent 29%),radia
   .topbar .brand img{width:100%;max-width:430px;max-height:125px;height:auto}
   .topbar .grade-pill{right:10px;bottom:4px;font-size:7px;padding:4px 7px}
 }
+
+.jas-credit{display:inline-block;margin-top:8px;color:#51247b;font-weight:900;text-decoration:none;letter-spacing:.25px}.jas-credit:hover{text-decoration:underline;color:#b11b83}.actions{flex-wrap:wrap;align-items:center}.actions code{max-width:100%;overflow-wrap:anywhere}
